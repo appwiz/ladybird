@@ -7,6 +7,10 @@ const languagesList = document.querySelector("#languages-list");
 const languagesSelect = document.querySelector("#languages-select");
 const languagesSettings = document.querySelector("#languages-settings");
 
+// NB: This is an SVG rather than a "&times;" glyph, whose font metrics would push it off-center in its button.
+const crossSVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>';
+
 let LANGUAGES = [];
 
 function loadSettings(settings) {
@@ -86,7 +90,7 @@ function showLanguages() {
 
         const remove = document.createElement("button");
         remove.className = "dialog-button";
-        remove.innerHTML = "&times;";
+        remove.innerHTML = crossSVG;
         remove.title = "Remove";
 
         if (LANGUAGES.length <= 1) {
